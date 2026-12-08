@@ -1,6 +1,7 @@
 affinitydesigner2
 affinityphoto2
 affinitypublisher2
+dialog
 dockutil
 firefoxesr
 firefoxesrpkg
@@ -14,6 +15,7 @@ microsoftteamsnew
 microsoftword
 nitropdf
 supportapp
+swiftdialog
 teamviewerqs
 theunarchiver
 zoom
