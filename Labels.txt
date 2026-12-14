@@ -1,11 +1,14 @@
 affinitydesigner2
 affinityphoto2
 affinitypublisher2
+bbedit
+citrixworkspace
 dialog
 dockutil
 firefoxesr
 firefoxesrpkg
 googlechromepkg
+handbrake
 microsoftexcel
 microsoftonenote
 microsoftoutlook
@@ -14,8 +17,10 @@ microsoftteams
 microsoftteamsnew
 microsoftword
 nitropdf
+polleverywhere
 supportapp
 swiftdialog
 teamviewerqs
 theunarchiver
+vlc
 zoom

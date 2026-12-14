@@ -353,7 +353,7 @@ if [[ $(/usr/bin/arch) == "arm64" ]]; then
     fi
 fi
 VERSION="10.10"
-VERSIONDATE="2026-12-08"
+VERSIONDATE="2026-12-15"
 
 # MARK: Functions
 
@@ -1596,6 +1596,24 @@ affinitypublisher2)
     expectedTeamID="6LVTQB9699"
     SYSTEMOWNER=1
     ;;
+bbedit)
+    name="BBEdit"
+    type="dmg"
+    downloadURL=$(curl -s https://versioncheck.barebones.com/BBEdit.xml | grep dmg | sort | tail -n1 | cut -d">" -f2 | cut -d"<" -f1)
+    appNewVersion=$(curl -s https://versioncheck.barebones.com/BBEdit.xml | grep dmg | sort  | tail -n1 | sed -E 's/.*BBEdit_([0-9 .]*)\.dmg.*/\1/')
+    expectedTeamID="W52GZAXT98"
+    SYSTEMOWNER=1
+    ;;
+citrixworkspace)
+    name="Citrix Workspace"
+    type="pkgInDmg"
+    URL="https://www.citrix.com/downloads/workspace-app/mac/workspace-app-for-mac-latest.html"
+    curlHeaders=(-H 'sec-ch-ua-platform: "macOS"' -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36')
+    appNewVersion=$(/usr/bin/curl -s "${URL}" "${curlHeaders[@]}" | xmllint --html --xpath 'string(//p[contains(., "Version")])' 2>/dev/null - | cut -d' ' -f3 | awk -F'(' '{print $1}')
+    downloadURL="https:$(/usr/bin/curl -s "${URL}#ctx-dl-eula-external" "${curlHeaders[@]}" | xmllint --html --xpath "string(//a[contains(@rel,'downloads.citrix.com')]/@rel)" 2>/dev/null -)"
+    versionKey="CitrixVersionString"
+    expectedTeamID="S272Y5R93J"
+    ;;
 dialog|\
 swiftdialog)
     name="Dialog"
@@ -1633,6 +1651,14 @@ googlechromepkg)
     downloadURL="https://dl.google.com/chrome/mac/stable/accept_tos%3Dhttps%253A%252F%252Fwww.google.com%252Fintl%252Fen_ph%252Fchrome%252Fterms%252F%26_and_accept_tos%3Dhttps%253A%252F%252Fpolicies.google.com%252Fterms/googlechrome.pkg"
     appNewVersion=$(getJSONValue "$(curl -fsL "https://versionhistory.googleapis.com/v1/chrome/platforms/mac/channels/stable/versions/all/releases?filter=fraction%3E0.01,endtime=none&order_by=version%20desc" )" "releases[0].version" )
     expectedTeamID="EQHXZ8M8AV"
+    ;;
+handbrake)
+    name="HandBrake"
+    type="dmg"
+    downloadURL=$(downloadURLFromGit HandBrake HandBrake )
+    appNewVersion=$(versionFromGit HandBrake HandBrake )
+    expectedTeamID="5X9DE89KYV"
+    SYSTEMOWNER=1
     ;;
 microsoftexcel)
     name="Microsoft Excel"
@@ -1704,6 +1730,15 @@ nitropdf)
     blockingProcesses=( "Nitro PDF Pro" )
     SYSTEMOWNER=1
     ;;
+polleverywhere)
+    name="Poll Everywhere"
+    type="dmg"
+    appNewVersion=$(curl -fsL https://www.polleverywhere.com/app/releases/mac | grep h3 --max-count 1 | awk '{ gsub(/<\/?h3>/, ""); print }')
+    downloadURL="https://polleverywhere-app.s3.amazonaws.com/mac-stable/$appNewVersion/pollev.dmg"
+    expectedTeamID="W48F3X5M8W"
+    versionKey="CFBundleVersion"
+    SYSTEMOWNER=1
+    ;;
 supportapp)
     name="Support"
     type="pkg"
@@ -1728,6 +1763,15 @@ theunarchiver)
     downloadURL="https://dl.devmate.com/com.macpaw.site.theunarchiver/TheUnarchiver.dmg"
     appNewVersion="$(curl -fs "https://theunarchiver.com" | grep -i "Latest version" | head -1 | sed -E 's/.*> ([0-9.]*) .*/\1/g')"
     expectedTeamID="S8EX82NJP6"
+    SYSTEMOWNER=1
+    ;;
+vlc)
+    # VLC is a versatile, open-source multimedia player that supports a wide range of audio, video, and streaming formats across multiple platforms
+    name="VLC"
+    type="dmg"
+    appNewVersion=$(curl -s https://www.videolan.org/vlc/#download | xmllint --html --xpath "//script[contains(text(),'var PLATFORMS')]" - 2>/dev/null | grep -o '"osx":{"name":"macOS[^}]*' | grep -o '"latestVersion":"[^"]*' | sed 's/"latestVersion":"//')
+    downloadURL="https://get.videolan.org/vlc/$appNewVersion/macosx/vlc-$appNewVersion-universal.dmg"
+    expectedTeamID="75GAHG3SZQ"
     SYSTEMOWNER=1
     ;;
 zoom)
