@@ -353,7 +353,7 @@ if [[ $(/usr/bin/arch) == "arm64" ]]; then
     fi
 fi
 VERSION="10.10"
-VERSIONDATE="2026-12-14"
+VERSIONDATE="2026-12-18"
 
 # MARK: Functions
 
@@ -1816,6 +1816,7 @@ visualstudiocode)
     expectedTeamID="UBF8T346G9"
     appName="Visual Studio Code.app"
     blockingProcesses=( Code )
+    SYSTEMOWNER=1
     ;;
 microsoftwindowsapp|\
 microsoftremotedesktop)

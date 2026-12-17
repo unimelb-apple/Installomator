@@ -7,4 +7,5 @@ visualstudiocode)
     expectedTeamID="UBF8T346G9"
     appName="Visual Studio Code.app"
     blockingProcesses=( Code )
+    SYSTEMOWNER=1
     ;;
