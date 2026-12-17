@@ -353,7 +353,7 @@ if [[ $(/usr/bin/arch) == "arm64" ]]; then
     fi
 fi
 VERSION="10.10"
-VERSIONDATE="2026-12-15"
+VERSIONDATE="2026-12-18"
 
 # MARK: Functions
 
@@ -1660,6 +1660,31 @@ handbrake)
     expectedTeamID="5X9DE89KYV"
     SYSTEMOWNER=1
     ;;
+isadora)
+    name="Isadora"
+    type="pkgInDmg"
+    packageID="com.troikatronix.isadora-fat-std-installer"
+    expectedTeamID="Q5V96MD6S6"
+    siteURL="https://troikatronix.com"
+    downloadURL="$siteURL/$(curl -s "$siteURL/get-it/" | tr '"' '\n' | grep -m1 dmg)"
+    # This will have issues if they go past 9 in any part of the version, but hopefully
+    #   by then they might have provided a better way to collect the current version.
+    URLversion="$( echo "$downloadURL" | cut -d '-' -f 2 | cut -d 'f' -f 1 )"
+    appNewVersion="${URLversion[1]}.${URLversion[2]}.${URLversion[3]}"
+    ;;
+logitechoptionsplus)
+    name="Logi Options+"
+    appName="logioptionsplus.app"
+    archiveName="logioptionsplus_installer.zip"
+    installerTool="logioptionsplus_installer.app"
+    type="zip"
+    osMajorVersion=$(sw_vers -productVersion | awk -F "." '{print$1}')
+    downloadURL="$(curl -fs "https://support.logi.com/api/v2/help_center/en-us/articles.json?label_names=webcontent=productdownload,webos=mac-macos-x-${osMajorVersion}.0" | tr "," "\n"  | grep  -o "https://.*logioptionsplus.*zip" | head -1)"
+    appNewVersion=$(curl -fs "https://support.logi.com/api/v2/help_center/en-us/articles.json?label_names=webcontent=productdownload,webos=mac-macos-x-${osMajorVersion}.0" | tr "," "\n" | grep -A 10 "macOS" | grep -B 5 -ie "https.*/.*/optionsplus/.*\.zip" | grep "Software Version" | sed 's/\\u[0-9a-z][0-9a-z][0-9a-z][0-9a-z]//g' | grep -ioe "Software Version.*[0-9.]*" | tr "/" "\n" | grep -oe "[0-9.]*" | head -1)
+    CLIInstaller="logioptionsplus_installer.app/Contents/MacOS/logioptionsplus_installer"
+    CLIArguments=(--quiet)
+    expectedTeamID="QED4VVPZWA"
+    ;;
 microsoftexcel)
     name="Microsoft Excel"
     type="pkg"
@@ -1711,6 +1736,17 @@ microsoftteamsnew)
     expectedTeamID="UBF8T346G9"
     blockingProcesses=( "MSTeams" "Microsoft Teams" "Microsoft Teams WebView" "Microsoft Teams Launcher" "Microsoft Teams (work preview)" )
     ;;
+microsoftvisualstudiocode|\
+visualstudiocode)
+    name="Visual Studio Code"
+    type="zip"
+    appNewVersion=$(curl -fsL "https://update.code.visualstudio.com/api/releases/stable" | tr ',' '\n' | head -1 | tr -d '["')
+    downloadURL="https://update.code.visualstudio.com/latest/darwin-universal/stable"
+    expectedTeamID="UBF8T346G9"
+    appName="Visual Studio Code.app"
+    blockingProcesses=( Code )
+    SYSTEMOWNER=1
+    ;;
 microsoftword)
     name="Microsoft Word"
     type="pkg"
@@ -1737,6 +1773,23 @@ polleverywhere)
     downloadURL="https://polleverywhere-app.s3.amazonaws.com/mac-stable/$appNewVersion/pollev.dmg"
     expectedTeamID="W48F3X5M8W"
     versionKey="CFBundleVersion"
+    SYSTEMOWNER=1
+    ;;
+praat)
+    name="Praat"
+    type="dmg"
+    downloadURL=$(downloadURLFromGit praat praat.github.io)
+    appNewVersion=$(versionFromGit praat praat.github.io)
+    expectedTeamID="J9C6R9XA5W"
+    SYSTEMOWNER=1
+    ;;
+processing4)
+    name="Processing"
+    type="dmg"
+    archiveName="Processing-[0-9.]*-macOS-$( if [ "$( arch )" = "arm64" ]; then echo "aarch64" ; else echo "x64" ; fi ).dmg"
+    downloadURL=$(downloadURLFromGit processing processing4)
+    appNewVersion="$( echo "$downloadURL" | awk -F '-' '{ print $4 }' )"
+    expectedTeamID="6297K33652"
     SYSTEMOWNER=1
     ;;
 supportapp)
@@ -1773,6 +1826,14 @@ vlc)
     downloadURL="https://get.videolan.org/vlc/$appNewVersion/macosx/vlc-$appNewVersion-universal.dmg"
     expectedTeamID="75GAHG3SZQ"
     SYSTEMOWNER=1
+    ;;
+xquartz)
+    # credit: AP Orlebeke (@apizz)
+    name="XQuartz"
+    type="pkg"
+    downloadURL=$(downloadURLFromGit XQuartz XQuartz)
+    appNewVersion=$(versionFromGit XQuartz XQuartz)
+    expectedTeamID="NA574AWV7E"
     ;;
 zoom)
     name="zoom.us"
