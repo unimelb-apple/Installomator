@@ -353,7 +353,7 @@ if [[ $(/usr/bin/arch) == "arm64" ]]; then
     fi
 fi
 VERSION="10.10"
-VERSIONDATE="2026-12-18"
+VERSIONDATE="2026-12-21"
 
 # MARK: Functions
 
@@ -1658,6 +1658,22 @@ dockutil)
     expectedTeamID="Z5J8CJBUWC"
     blockingProcesses=( NONE )
     ;;
+endnote2025)
+    name="EndNote 2025"
+    type="dmg"
+    appNewVersion=$(curl -s "http://download.endnote.com/updates/22.0/EN22MacUpdates.xml" | grep updateTo | tail -n 1 | xmllint --xpath '//updateTo/text()' -)
+    downloadURL="https://download.endnote.com/downloads/2025/EndNote2025Installer.dmg"
+    expectedTeamID=""
+    CLIInstaller="Install EndNote 2025.app/Contents/MacOS/Install EndNote"
+    blockingProcesses=( "EndNote 2025" )
+    ;;fable)
+    name="Fable"
+    type="dmg"
+    downloadURL=$(downloadURLFromGit "ShapeRobotics" "fable-pc-app-release-mac")
+    appNewVersion=$(versionFromGit "ShapeRobotics" "fable-pc-app-release-mac")
+    expectedTeamID="GVCKVYG69A"
+    blockingProcesses=( "" )
+    ;;
 firefoxesr|\
 firefoxesrpkg)
     name="Firefox"
@@ -1743,6 +1759,19 @@ jasp)
     expectedTeamID="AWJJ3YVK9B"
     SYSTEMOWNER=1
     ;;
+jre8)
+    name="Java Runtime Environment 8"
+    type="pkgInDmg"
+    versionKey="CFBundleVersion"
+    sparkleData=$(curl -fs "$(curl -fs "https://javadl-esd-secure.oracle.com/update/mac/map-mac-1.8.0.xml" | xmllint --xpath 'string((//java-update-map/mapping/url[not(contains(., "-cb.xml"))])[last()])' -)")
+    appNewVersion=$(echo "$sparkleData" | xmllint --xpath 'string((//*[local-name()="enclosure"]/@*[local-name()="version"])[last()])' -)
+    appBuildVersion=$(echo "$appNewVersion" | cut -d. -f3)
+    downloadURL=$(echo "$sparkleData" | xmllint --xpath 'string((//*[local-name()="enclosure"]/@url)[last()])' -)
+    pkgName="Java 8 Update ${appBuildVersion}.app/Contents/Resources/JavaAppletPlugin.pkg"
+    appCustomVersion(){ defaults read "/Library/Internet Plug-Ins/JavaAppletPlugin.plugin/Contents/Info.plist" "${versionKey}" 2>/dev/null }
+    expectedTeamID="VB5E2TV963"
+    blockingProcesses=( NONE )
+    ;;
 logitechoptionsplus)
     name="Logi Options+"
     appName="logioptionsplus.app"
@@ -1826,12 +1855,6 @@ microsoftremotedesktop)
     downloadURL=$(curl -fsL $MAUSource | xmllint --xpath '//array/dict[1]/key[text()="Location"]/following-sibling::string[1]/text()' - | sed 's/_updater/_installer/' 2>/dev/null)
     appNewVersion=$(curl -fsL $MAUSource | xmllint --xpath '//array/dict[1]/key[text()="Title"]/following-sibling::string[1]/text()' - | grep -oE '[\.0-9]*' 2>/dev/null)
     expectedTeamID="UBF8T346G9"
-    if [[ -x "/Library/Application Support/Microsoft/MAU2.0/Microsoft AutoUpdate.app/Contents/MacOS/msupdate" && $INSTALL != "force" && $DEBUG -eq 0 ]]; then
-        printlog "Running msupdate --list"
-        "/Library/Application Support/Microsoft/MAU2.0/Microsoft AutoUpdate.app/Contents/MacOS/msupdate" --list
-    fi
-    updateTool="/Library/Application Support/Microsoft/MAU2.0/Microsoft AutoUpdate.app/Contents/MacOS/msupdate"
-    updateToolArguments=( --install --apps MSRD10 )
     ;;
 microsoftword)
     name="Microsoft Word"
@@ -1921,6 +1944,20 @@ reaper)
     appCustomVersion(){ /usr/bin/defaults read "/Applications/REAPER.app/Contents/Info.plist" CFBundleShortVersionString | cut -d'.' -f1-2 }
     expectedTeamID="Y3T58622SG"
     SYSTEMOWNER=1
+    ;;
+storyboarder)
+    name="Storyboarder"
+    type="zip"
+    downloadURL=$(downloadURLFromGit  wonderunit storyboarder)
+    appNewVersion=$(versionFromGit wonderunit storyboarder)
+    expectedTeamID="UVHK77PMAM"
+
+    if [[ $(arch) == arm64 ]]; then
+        archiveName="Storyboarder-${appNewVersion}-arm64-mac.zip"
+    elif [[ $(arch) == i386 ]]; then
+    	archivename="Storyboarder-${appNewVersion}-mac.zip"
+    fi
+    blockingProcesses=( "" )
     ;;
 supportapp)
     name="Support"

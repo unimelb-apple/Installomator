@@ -7,6 +7,7 @@ blender
 citrixworkspace
 dialog
 dockutil
+endnote2025
 firefoxesr
 firefoxesrpkg
 gephi
@@ -15,6 +16,7 @@ handbrake
 horos
 isadora
 jasp
+jre8
 logitechoptionsplus
 microsoftexcel
 microsoftonenote
@@ -34,6 +36,7 @@ processing4
 qlab
 r
 reaper
+storyboarder
 supportapp
 swiftdialog
 teamviewerqs
