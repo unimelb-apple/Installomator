@@ -10,5 +10,5 @@ storyboarder)
     elif [[ $(arch) == i386 ]]; then
     	archivename="Storyboarder-${appNewVersion}-mac.zip"
     fi
-    blockingProcesses=( "" )
+    SYSTEMOWNER=1
     ;;
