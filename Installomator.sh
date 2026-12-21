@@ -1658,21 +1658,13 @@ dockutil)
     expectedTeamID="Z5J8CJBUWC"
     blockingProcesses=( NONE )
     ;;
-endnote2025)
-    name="EndNote 2025"
-    type="dmg"
-    appNewVersion=$(curl -s "http://download.endnote.com/updates/22.0/EN22MacUpdates.xml" | grep updateTo | tail -n 1 | xmllint --xpath '//updateTo/text()' -)
-    downloadURL="https://download.endnote.com/downloads/2025/EndNote2025Installer.dmg"
-    expectedTeamID=""
-    CLIInstaller="Install EndNote 2025.app/Contents/MacOS/Install EndNote"
-    blockingProcesses=( "EndNote 2025" )
-    ;;fable)
+fable)
     name="Fable"
     type="dmg"
     downloadURL=$(downloadURLFromGit "ShapeRobotics" "fable-pc-app-release-mac")
     appNewVersion=$(versionFromGit "ShapeRobotics" "fable-pc-app-release-mac")
     expectedTeamID="GVCKVYG69A"
-    blockingProcesses=( "" )
+    SYSTEMOWNER=1
     ;;
 firefoxesr|\
 firefoxesrpkg)
@@ -1957,7 +1949,7 @@ storyboarder)
     elif [[ $(arch) == i386 ]]; then
     	archivename="Storyboarder-${appNewVersion}-mac.zip"
     fi
-    blockingProcesses=( "" )
+    SYSTEMOWNER=1
     ;;
 supportapp)
     name="Support"

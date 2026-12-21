@@ -7,7 +7,7 @@ blender
 citrixworkspace
 dialog
 dockutil
-endnote2025
+fable
 firefoxesr
 firefoxesrpkg
 gephi
