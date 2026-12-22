@@ -353,7 +353,7 @@ if [[ $(/usr/bin/arch) == "arm64" ]]; then
     fi
 fi
 VERSION="10.10"
-VERSIONDATE="2026-12-21"
+VERSIONDATE="2026-12-22"
 
 # MARK: Functions
 
@@ -1658,6 +1658,17 @@ dockutil)
     expectedTeamID="Z5J8CJBUWC"
     blockingProcesses=( NONE )
     ;;
+dragonframe2026)
+    name="DragonFrame 2026"
+    type="pkg"
+    curlOptions=( -H "User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/15.1 Safari/605.1.15" )
+    appNewVersion=$(curl -s -A "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/15.1 Safari/605.1.15" https://www.dragonframe.com/downloads/ | grep -o 'Dragonframe 2026\.[0-9]\+\.[0-9]\+' | sed 's/Dragonframe //' | head -n 1)
+    downloadURL="https://www.dragonframe.com/download/Dragonframe_${appNewVersion}.pkg"
+    appName="Applications/Dragonframe 2026/Dragonframe 2026.app"
+    versionKey="CFBundleShortVersionString"
+    expectedTeamID="PG7SM8SD8M"
+    blockingProcesses=( "Dragonframe" )
+    ;;
 fable)
     name="Fable"
     type="dmg"
@@ -1763,6 +1774,15 @@ jre8)
     appCustomVersion(){ defaults read "/Library/Internet Plug-Ins/JavaAppletPlugin.plugin/Contents/Info.plist" "${versionKey}" 2>/dev/null }
     expectedTeamID="VB5E2TV963"
     blockingProcesses=( NONE )
+    ;;
+labchart8)
+    name="LabChart"
+    appName="LabChart 8/LabChart.app"
+    type="pkg"
+    curlOptions=(-A "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15")
+    downloadURL=$(curl -fsL "${curlOptions[@]}" "https://www.adinstruments.com/support/downloads/mac/labchart" | grep -Eo "https://go\.adinstruments\.com/Installers/mac/LabChart_8(\.[0-9]+)+\.pkg" | head -1)
+    appNewVersion=$(echo "$downloadURL" | sed -nE 's#.*LabChart_([0-9]+(\.[0-9]+)+)\.pkg#\1#p')
+    expectedTeamID="M74NZ7VL2C"
     ;;
 logitechoptionsplus)
     name="Logi Options+"
