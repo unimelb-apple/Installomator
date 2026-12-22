@@ -2,6 +2,7 @@ abletonlive12suite
 affinitydesigner2
 affinityphoto2
 affinitypublisher2
+amazoncorretto21jdk
 bbedit
 blender
 citrixworkspace
